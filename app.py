@@ -643,7 +643,9 @@ def file_too_large(error):
     flash("Image is too large. Maximum size is 5 MB.")
     return redirect(url_for("add_outfit"))
 
+from password_reset import register_password_reset_routes
 
+register_password_reset_routes(app, get_db)
 # START APPLICATION
 
 if __name__ == "__main__":
