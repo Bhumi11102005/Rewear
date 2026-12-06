@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>List Your Outfit | ReWear</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf8f5;
+            margin: 0;
+            padding: 40px 15px;
+            color: #292522;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1, p {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        input[type="file"] {
+            background: #faf8f5;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #292522;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .message {
+            color: #a36d60;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #a36d60;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>ReWear.</h1>
+        <p>List your outfit and earn from your wardrobe.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>Outfit Name</label>
+            <input
+                type="text"
+                name="name"
+                placeholder="Red Bridal Lehenga"
+                required
+            >
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">Select category</option>
+                <option value="lehenga">Lehenga</option>
+                <option value="saree">Saree</option>
+                <option value="gown">Gown</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label>Description</label>
+            <textarea
+                name="description"
+                placeholder="Describe your outfit..."
+                required
+            ></textarea>
+
+            <label>Rental Price (₹ for 3 days)</label>
+            <input
+                type="number"
+                name="price"
+                min="1"
+                step="0.01"
+                placeholder="1200"
+                required
+            >
+
+            <label>Upload Outfit Photo</label>
+
+            <input
+                type="file"
+                name="image"
+                accept="image/jpeg,image/png,image/webp"
+                required
+            >
+
+            <p>JPG, PNG or WEBP · Maximum 5 MB</p>
+
+            <button type="submit">
+                Upload Outfit
+            </button>
+
+        </form>
+
+        <a href="/">Back to Homepage</a>
+        <a href="/my-listings">My Listings</a>
+
+    </div>
+
+</body>
+</html>

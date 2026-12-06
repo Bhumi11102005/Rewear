@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Outfit | ReWear</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf8f5;
+            margin: 0;
+            padding: 40px 15px;
+            color: #292522;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1, p {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: contain;
+            background: #f4f0eb;
+            margin-top: 12px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #292522;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #a36d60;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>ReWear.</h1>
+        <p>Edit your outfit details</p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>Outfit Name</label>
+            <input
+                type="text"
+                name="name"
+                value="{{ outfit['name'] }}"
+                required
+            >
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="lehenga"
+                    {% if outfit['category'] == 'lehenga' %}selected{% endif %}>
+                    Lehenga
+                </option>
+
+                <option value="saree"
+                    {% if outfit['category'] == 'saree' %}selected{% endif %}>
+                    Saree
+                </option>
+
+                <option value="gown"
+                    {% if outfit['category'] == 'gown' %}selected{% endif %}>
+                    Gown
+                </option>
+
+                <option value="other"
+                    {% if outfit['category'] == 'other' %}selected{% endif %}>
+                    Other
+                </option>
+            </select>
+
+            <label>Description</label>
+            <textarea name="description" required>{{ outfit['description'] }}</textarea>
+
+            <label>Rental Price (₹ for 3 days)</label>
+            <input
+                type="number"
+                name="price"
+                min="1"
+                step="0.01"
+                value="{{ outfit['price'] }}"
+                required
+            >
+
+            <label>Current Photo</label>
+
+            {% if outfit['image_filename'] %}
+                <img
+                    src="{{ url_for('static', filename='uploads/' ~ outfit['image_filename']) }}"
+                    alt="{{ outfit['name'] }}"
+                >
+            {% else %}
+                <p>No photo uploaded.</p>
+            {% endif %}
+
+            <label>Change Photo (Optional)</label>
+            <input
+                type="file"
+                name="image"
+                accept=".jpg,.jpeg,.png,.webp"
+            >
+
+            <p>Leave photo empty to keep the existing image.</p>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+        <a href="/my-listings">Back to My Listings</a>
+
+    </div>
+
+</body>
+</html>

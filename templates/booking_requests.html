@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Requests | ReWear</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf8f5;
+            padding: 30px 7%;
+            color: #292522;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .booking-card {
+            background: white;
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 22px;
+            border-radius: 8px;
+            border: 1px solid #eee9e3;
+        }
+
+        .booking-card img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            background: #f4f0eb;
+        }
+
+        .status {
+            color: #a36d60;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 8px 5px 0 0;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+
+        .approve {
+            background: #426b50;
+        }
+
+        .reject {
+            background: #9c4949;
+        }
+
+        a {
+            color: #a36d60;
+            text-decoration: none;
+        }
+
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Booking Requests</h1>
+
+    <p class="center">
+        Manage rental requests for your outfits.
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="center">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if bookings %}
+
+        {% for booking in bookings %}
+
+            <div class="booking-card">
+
+                {% if booking["image_filename"] %}
+                    <img
+                        src="{{ url_for('static', filename='uploads/' ~ booking['image_filename']) }}"
+                        alt="{{ booking['outfit_name'] }}"
+                    >
+                {% endif %}
+
+                <h2>{{ booking["outfit_name"] }}</h2>
+
+                <p>
+                    Requested by:
+                    {{ booking["renter_name"] }}
+                </p>
+
+                <p>
+                    Customer email:
+                    {{ booking["renter_email"] }}
+                </p>
+
+                <p>
+                    Rental dates:
+                    {{ booking["start_date"] }}
+                    to
+                    {{ booking["end_date"] }}
+                </p>
+
+                <p>
+                    Total price:
+                    ₹{{ "%.2f"|format(booking["total_price"]) }}
+                </p>
+
+                <p class="status">
+                    Status: {{ booking["status"] }}
+                </p>
+
+                {% if booking["status"] == "pending" %}
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('update_booking', booking_id=booking['id']) }}"
+                    >
+
+                        <button
+                            class="approve"
+                            type="submit"
+                            name="status"
+                            value="approved"
+                        >
+                            Approve Request
+                        </button>
+
+                        <button
+                            class="reject"
+                            type="submit"
+                            name="status"
+                            value="rejected"
+                        >
+                            Reject Request
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="center">
+            You don't have any booking requests yet.
+        </p>
+
+    {% endif %}
+
+    <p class="center">
+        <a href="/">Back to Homepage</a>
+    </p>
+
+</body>
+</html>

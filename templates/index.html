@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ReWear | Fashion Rental</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <h1>ReWear.</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#featured">Explore Outfits</a>
+            <a href="#footer">Contact</a>
+
+            {% if session.get('user_id') %}
+                <span>Hi, {{ session.get('user_name') }}!</span>
+                <a href="/add-outfit">List an Outfit</a>
+                <a href="/my-listings">My Listings</a>
+                <a href="/my-bookings">My Bookings</a>
+                <a href="/booking-requests">Booking Requests</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p style="text-align:center; padding:10px; color:#a36d60;">
+                {{ message }}
+            </p>
+        {% endfor %}
+    {% endwith %}
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <h2>Wear More. Spend Less.</h2>
+
+        <p>
+            Discover beautiful outfits.
+            Rent them. Make memories.
+        </p>
+
+        <button onclick="goToCollection()">
+            Explore Collection
+        </button>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+
+    <section id="categories">
+
+        <h2>Shop By Category</h2>
+
+        <p>Find your perfect outfit for every occasion.</p>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search lehengas, sarees, gowns..."
+        >
+
+        <div class="category-buttons">
+
+            <button onclick="filterCategory('all')">All</button>
+            <button onclick="filterCategory('lehenga')">Lehengas</button>
+            <button onclick="filterCategory('saree')">Sarees</button>
+            <button onclick="filterCategory('gown')">Gowns</button>
+            <button onclick="filterCategory('other')">Other</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUTFIT COLLECTION -->
+
+    <section id="featured">
+
+        <h2>Explore Our Collection</h2>
+
+        <p>Discover outfits listed by our community.</p>
+
+        <div class="product-grid" id="productGrid">
+
+            {% for outfit in outfits %}
+
+                <div class="product-card"
+                     data-category="{{ outfit['category']|lower }}">
+
+                    <div class="product-image">
+
+                        {% if outfit["image_filename"] %}
+
+                            <img
+                                src="{{ url_for('static', filename='uploads/' ~ outfit['image_filename']) }}"
+                                alt="{{ outfit['name'] }}"
+                            >
+
+                        {% else %}
+
+                            <div style="font-size:70px;">👗</div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>{{ outfit["name"] }}</h3>
+
+                        <p>
+                            Category: {{ outfit["category"]|title }}
+                        </p>
+
+                        <p>{{ outfit["description"] }}</p>
+
+                        <p>Listed by: {{ outfit["owner_name"] }}</p>
+
+                        <h4>
+                            ₹{{ "%.2f"|format(outfit["price"]) }} / 3 days
+                        </h4>
+
+                        {% if session.get('user_id') == outfit["user_id"] %}
+
+                            <button disabled
+                                    style="opacity:0.6; cursor:not-allowed;">
+                                Your Listing
+                            </button>
+
+                        {% else %}
+
+                            <a href="{{ url_for('book_outfit', outfit_id=outfit['id']) }}"
+                               style="text-decoration:none; margin-top:auto;">
+
+                                <button type="button">
+                                    Rent Now
+                                </button>
+
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <p>No outfits listed yet. Be the first to list one!</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer id="footer">
+
+        <h2>ReWear.</h2>
+
+        <p>Rent. Wear. Repeat.</p>
+
+        <p>© 2026 ReWear. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function goToCollection() {
+
+            document.getElementById("featured")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+
+        let selectedCategory = "all";
+
+        function applyFilters() {
+
+            const searchText =
+                document.getElementById("searchInput")
+                .value.toLowerCase().trim();
+
+            const products =
+                document.querySelectorAll(".product-card");
+
+            products.forEach(product => {
+
+                const category =
+                    product.dataset.category.toLowerCase();
+
+                const productText =
+                    product.innerText.toLowerCase();
+
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    category === selectedCategory;
+
+                const matchesSearch =
+                    productText.includes(searchText);
+
+                product.style.display =
+                    matchesCategory && matchesSearch
+                    ? "flex"
+                    : "none";
+
+            });
+
+        }
+
+
+        function filterCategory(category) {
+
+            selectedCategory = category;
+            applyFilters();
+
+        }
+
+
+        document.getElementById("searchInput")
+            .addEventListener("input", applyFilters);
+
+    </script>
+
+</body>
+</html>

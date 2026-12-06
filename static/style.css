@@ -1,0 +1,310 @@
+
+/* =================================
+   REWEAR - FASHION RENTAL WEBSITE
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #faf8f5;
+    color: #292522;
+    line-height: 1.6;
+}
+
+/* NAVIGATION */
+
+header {
+    width: 100%;
+    min-height: 80px;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #eee9e3;
+}
+
+header h1 {
+    font-size: 29px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a36d60;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 390px;
+    padding: 90px 20px;
+    background: #eee5dd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 46px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #665e57;
+    margin-bottom: 25px;
+}
+
+.hero button {
+    padding: 14px 30px;
+    background: #292522;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.hero button:hover {
+    background: #a36d60;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 65px 7%;
+}
+
+section h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+section > p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* CATEGORY SECTION */
+
+#categories {
+    background: #ffffff;
+}
+
+#searchInput {
+    width: 100%;
+    max-width: 500px;
+    padding: 14px 18px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+    margin: 15px 0 20px;
+}
+
+#searchInput:focus {
+    border-color: #a36d60;
+}
+
+.category-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.category-buttons button {
+    padding: 11px 24px;
+    background: white;
+    border: 1px solid #d9cec4;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-buttons button:hover {
+    background: #292522;
+    color: white;
+}
+
+/* PRODUCT SECTION */
+
+#featured {
+    background: #faf8f5;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    margin-top: 35px;
+    align-items: stretch;
+}
+
+/* PRODUCT CARD */
+
+.product-card {
+    background: #ffffff;
+    border: 1px solid #eee9e3;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* PRODUCT IMAGE */
+
+.product-image {
+    width: 100%;
+    height: 420px;
+    background: #f4f0eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+/* PRODUCT DETAILS */
+
+.product-info {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    align-items: flex-start;
+}
+
+.product-info h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.product-info h4 {
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+/* RENT BUTTON */
+
+.product-info button {
+    padding: 12px 25px;
+    background: #292522;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-top: auto;
+    transition: 0.3s;
+}
+
+.product-info button:hover {
+    background: #a36d60;
+}
+
+/* FOOTER */
+
+footer {
+    background: #292522;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-image {
+        height: 380px;
+    }
+
+    .hero h2 {
+        font-size: 36px;
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 300px;
+        padding: 60px 20px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 420px;
+    }
+}
